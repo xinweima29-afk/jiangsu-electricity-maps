@@ -140,7 +140,7 @@ tbody th{font-weight:500}
 }
 
 </style>
-<style>.publication-nav{display:flex;align-items:center;gap:.45rem 1.1rem;flex-wrap:wrap;margin:0 0 1rem;font:500 .94rem/1.5 Inter,"Microsoft YaHei",system-ui,sans-serif}.publication-nav a{color:#155d65;text-decoration:underline;text-underline-offset:.18em}.publication-nav a:focus-visible{outline:2px solid #215d83;outline-offset:3px}</style></head>
+<style>.publication-nav{display:flex;align-items:center;gap:.45rem 1.1rem;flex-wrap:wrap;margin:0 0 1rem;font:500 .94rem/1.5 Inter,"Microsoft YaHei",system-ui,sans-serif}.publication-nav a{color:#155d65;text-decoration:underline;text-underline-offset:.18em}.publication-nav a:focus-visible{outline:2px solid #215d83;outline-offset:3px}</style><style>#map-loading-note{color:#365b63;margin:.5rem 0;font:500 1rem/1.5 "Microsoft YaHei",system-ui,sans-serif}.workbench[aria-busy="true"] .control,.workbench[aria-busy="true"] .layer-switcher{opacity:.6}</style></head>
 <body>
 <main>
 <nav class="publication-nav" aria-label="地图导航"><a href="index.html">地图首页</a><a href="wind-rt.html">风速与实时电价</a><a href="wind-spread.html">风速与 RT−DA 价差</a></nav>
@@ -155,7 +155,22 @@ tbody th{font-weight:500}
     <div class="measure"><strong>9</strong><span>风电变量</span></div>
   </div>
 </header>
+<p id="map-loading-note" role="status" hidden>正在载入格点地图…</p>
 <section class="workbench" aria-label="相关性和风机分布地图">
+<script>
+{
+  const workbench = document.currentScript.parentElement;
+  const loadingNote = document.getElementById("map-loading-note");
+  workbench.inert = true;
+  workbench.setAttribute("aria-busy", "true");
+  loadingNote.hidden = false;
+  document.addEventListener("DOMContentLoaded", () => {
+    workbench.inert = false;
+    workbench.removeAttribute("aria-busy");
+    loadingNote.hidden = true;
+  }, {once: true});
+}
+</script>
   <div class="layer-switcher" aria-label="选择风电变量图层"><div class="layer-option" role="group" aria-label="统调实际"><span>统调实际</span><div class="layer-buttons"><button type="button" data-layer="actual_jiangbei" aria-pressed="false" aria-label="统调风电实际出力（江北）" title="统调风电实际出力（江北）">江北</button><button type="button" data-layer="actual_jiangnan" aria-pressed="false" aria-label="统调风电实际出力（江南）" title="统调风电实际出力（江南）">江南</button><button type="button" data-layer="actual_total" aria-pressed="true" aria-label="统调风电实际出力（汇总）" title="统调风电实际出力（汇总）">汇总</button></div></div><div class="layer-option" role="group" aria-label="边界预测"><span>边界预测</span><div class="layer-buttons"><button type="button" data-layer="boundary_jiangbei" aria-pressed="false" aria-label="风电功率预测（江北，边界发布）" title="风电功率预测（江北，边界发布）">江北</button><button type="button" data-layer="boundary_jiangnan" aria-pressed="false" aria-label="风电功率预测（江南，边界发布）" title="风电功率预测（江南，边界发布）">江南</button><button type="button" data-layer="boundary_total" aria-pressed="false" aria-label="风电功率预测（汇总，边界发布）" title="风电功率预测（汇总，边界发布）">汇总</button></div></div><div class="layer-option" role="group" aria-label="出清预测"><span>出清预测</span><div class="layer-buttons"><button type="button" data-layer="cleared_jiangbei" aria-pressed="false" aria-label="风电功率预测（江北，出清发布）" title="风电功率预测（江北，出清发布）">江北</button><button type="button" data-layer="cleared_jiangnan" aria-pressed="false" aria-label="风电功率预测（江南，出清发布）" title="风电功率预测（江南，出清发布）">江南</button><button type="button" data-layer="cleared_total" aria-pressed="false" aria-label="风电功率预测（汇总，出清发布）" title="风电功率预测（汇总，出清发布）">汇总</button></div></div><div class="layer-context" aria-live="polite"><strong id="layer-title">统调风电实际出力（汇总）</strong><span id="layer-window">2025-12-01 至 2026-11-29 · 363 天</span></div></div>
   <div class="control legend-controls" id="legend-controls" data-mode="overlay">
     <div class="modes" role="group" aria-label="地图视图">

@@ -163,7 +163,7 @@ tbody th{font-weight:500}
 }
 
 </style>
-<style>.publication-nav{display:flex;align-items:center;gap:.45rem 1.1rem;flex-wrap:wrap;margin:0 0 1rem;font:500 .94rem/1.5 Inter,"Microsoft YaHei",system-ui,sans-serif}.publication-nav a{color:#155d65;text-decoration:underline;text-underline-offset:.18em}.publication-nav a:focus-visible{outline:2px solid #215d83;outline-offset:3px}</style></head>
+<style>.publication-nav{display:flex;align-items:center;gap:.45rem 1.1rem;flex-wrap:wrap;margin:0 0 1rem;font:500 .94rem/1.5 Inter,"Microsoft YaHei",system-ui,sans-serif}.publication-nav a{color:#155d65;text-decoration:underline;text-underline-offset:.18em}.publication-nav a:focus-visible{outline:2px solid #215d83;outline-offset:3px}</style><style>#map-loading-note{color:#365b63;margin:.5rem 0;font:500 1rem/1.5 "Microsoft YaHei",system-ui,sans-serif}.workbench[aria-busy="true"] .control,.workbench[aria-busy="true"] .layer-switcher{opacity:.6}</style></head>
 <body>
 <main>
 <nav class="publication-nav" aria-label="地图导航"><a href="index.html">地图首页</a><a href="wind-power.html">风速与九项风电指标</a><a href="wind-rt.html">风速与实时电价</a></nav>
@@ -177,7 +177,22 @@ tbody th{font-weight:500}
     <div class="measure"><strong id="sample-days">331</strong><span id="sample-label">配对样本 · 天</span></div>
   </div>
 </header>
+<p id="map-loading-note" role="status" hidden>正在载入格点地图…</p>
 <section class="workbench" aria-label="相关性和风机分布地图">
+<script>
+{
+  const workbench = document.currentScript.parentElement;
+  const loadingNote = document.getElementById("map-loading-note");
+  workbench.inert = true;
+  workbench.setAttribute("aria-busy", "true");
+  loadingNote.hidden = false;
+  document.addEventListener("DOMContentLoaded", () => {
+    workbench.inert = false;
+    workbench.removeAttribute("aria-busy");
+    loadingNote.hidden = true;
+  }, {once: true});
+}
+</script>
   <div class="layer-switcher" aria-label="相关性图层"><div class="layer-option" role="group" aria-label="日均"><span>日均</span><div class="layer-buttons"><button type="button" data-layer="daily_raw" aria-pressed="true" aria-label="日均原始值">原始值</button><button type="button" data-layer="daily_month" aria-pressed="false" aria-label="日均去月均值">去月均值</button></div></div><div class="layer-option" role="group" aria-label="逐小时"><span>逐小时</span><div class="layer-buttons"><button type="button" data-layer="hourly_raw" aria-pressed="false" aria-label="逐小时原始值">原始值</button><button type="button" data-layer="hourly_month_clock" aria-pressed="false" aria-label="逐小时去同月同小时均值">去同月同小时均值</button></div></div><div class="layer-context" aria-live="polite"><strong id="layer-title">日均原始值</strong><span id="layer-window">2026-01-01 至 2026-11-29 · 331 天</span></div></div>
   <div class="control legend-controls" id="legend-controls" data-mode="overlay">
     <div class="modes" role="group" aria-label="地图视图">
