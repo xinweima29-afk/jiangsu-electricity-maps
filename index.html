@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江苏电力与气温地图</title><meta name="description" content="在同一入口查看江苏行政区划与用电、气温与现货电价、气温与省级负荷三张交互地图。">
+<style>
+:root{color-scheme:light;font-family:Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#173139;background:#f6f8f7}
+*{box-sizing:border-box}body{margin:0}main{max-width:80rem;margin:auto;padding:clamp(2.5rem,7vw,6.5rem) clamp(1.25rem,5vw,4rem)}
+header{border-top:4px solid #266a69;padding-top:1.6rem;margin-bottom:2.1rem}h1{font-size:clamp(2.15rem,5vw,3.8rem);line-height:1.25;margin:0;letter-spacing:-.025em}
+header p{color:#476069;line-height:1.75;margin:.9rem 0 0;max-width:56rem}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,2vw,1.5rem)}
+a{display:block;overflow:hidden;text-decoration:none;color:inherit;background:#fff;border:1px solid #cddad7;border-radius:.65rem}
+a:hover{border-color:#287572;box-shadow:0 .25rem 1.15rem #12362d12}a:focus-visible{outline:3px solid #145690;outline-offset:4px}
+img{width:100%;display:block;aspect-ratio:1.8;object-fit:contain;background:#f8faf9;border-bottom:1px solid #e3ece9}
+.copy{margin:1.25rem 1.35rem 1.5rem}h2{font-size:clamp(1.24rem,2.2vw,1.65rem);line-height:1.45;margin:0;color:#164f54}.copy p{font-size:1rem;line-height:1.75;margin:.5rem 0 0;color:#445960}
+@media(max-width:760px){nav{grid-template-columns:1fr}main{max-width:37rem}a{display:grid;grid-template-columns:minmax(6.5rem,32%) 1fr;align-items:stretch}img{height:100%;aspect-ratio:auto;background:#f7faf8;border:0;border-right:1px solid #e3ece9}.copy{margin:1rem}.copy p{margin-top:.35rem}}
+</style></head><body><main><header><h1>江苏电力与气温地图</h1>
+<p>查看江苏各地的用电与行政区划，或查询 1,298 个省内格点的气温与电价、负荷相关性。</p></header>
+<nav aria-label="选择地图">
+<a href="regions.html"><img src="previews/regions.webp" alt="" width="600" height="334"><div class="copy"><h2>行政区划与用电</h2><p>查询 13 个设区市、95 个县级行政区的用电指标，查看 IFS 格点归属和区划原图。</p></div></a>
+<a href="price.html"><img src="previews/price.webp" alt="" width="600" height="334"><div class="copy"><h2>气温与电价</h2><p>按月份、季节和冷热区间，对比实时价、日前价和 RT−DA 价差的相关系数与样本数。</p></div></a>
+<a href="load.html"><img src="previews/load.webp" alt="" width="600" height="334"><div class="copy"><h2>气温与负荷</h2><p>按月份和季节比较实际负荷、日前可靠性预测负荷，可切换日均、逐小时和去均值口径。</p></div></a>
+</nav></main></body></html>
